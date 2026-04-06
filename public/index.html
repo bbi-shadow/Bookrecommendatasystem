@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookMind — Gợi Ý Sách Thông Minh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">Book<span>Mind</span></div>
+    <div class="tagline">Knowledge-Based Recommendation System</div>
+    <div class="header-badge" id="serverStatus">● Live</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Tìm cuốn sách <em>hoàn hảo</em><br>dành riêng cho bạn</h1>
+    <p>Hệ thống gợi ý dựa trên tri thức — phân tích sở thích, thể loại và từ khóa để tìm ra những cuốn sách phù hợp nhất.</p>
+  </div>
+  <div class="hero-deco" aria-hidden="true">"</div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-title">🔍 Sở Thích Của Bạn</div>
+
+      <div class="form-group">
+        <label>Thể loại yêu thích</label>
+        <div class="genre-grid" id="genreGrid"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Tác giả yêu thích</label>
+        <input type="text" id="authorInput" placeholder="vd: Nguyễn Nhật Ánh, Murakami...">
+      </div>
+
+      <div class="form-group">
+        <label>Từ khóa / Chủ đề</label>
+        <input type="text" id="keywordInput" placeholder="vd: tình yêu, chiến tranh, tâm lý...">
+      </div>
+
+      <div class="form-group">
+        <label>Đánh giá tối thiểu</label>
+        <div class="star-row" id="starRow">
+          <button class="star-btn" data-val="1" title="1 sao">★</button>
+          <button class="star-btn" data-val="2" title="2 sao">★</button>
+          <button class="star-btn" data-val="3" title="3 sao">★</button>
+          <button class="star-btn" data-val="4" title="4 sao">★</button>
+          <button class="star-btn" data-val="5" title="5 sao">★</button>
+        </div>
+        <div class="star-hint" id="starHint">Chưa chọn</div>
+      </div>
+
+      <div class="form-group">
+        <label>Ngôn ngữ</label>
+        <select id="langSelect">
+          <option value="">Tất cả ngôn ngữ</option>
+          <option value="Tiếng Việt">🇻🇳 Tiếng Việt</option>
+          <option value="Tiếng Anh">🇺🇸 Tiếng Anh</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Sắp xếp kết quả</label>
+        <select id="sortSelect">
+          <option value="score">Độ phù hợp cao nhất</option>
+          <option value="rating">Đánh giá cao nhất</option>
+          <option value="year">Mới nhất</option>
+        </select>
+      </div>
+
+      <button class="btn-recommend" id="btnRecommend" onclick="runRecommendation()">
+        <span class="btn-icon">✨</span> Gợi Ý Ngay
+      </button>
+      <button class="btn-reset" onclick="resetAll()">↺ Đặt lại</button>
+
+      <!-- Algorithm info panel -->
+      <div class="algo-panel">
+        <div class="algo-title">💡 Thuật toán</div>
+        <div class="algo-body">
+          Hệ thống Knowledge-Based tính điểm phù hợp dựa trên 5 quy tắc:
+          thể loại, cross-theme, tác giả, từ khóa và ngôn ngữ.
+        </div>
+        <div class="algo-scores">
+          <div class="score-rule">Thể loại đúng<span>+35đ</span></div>
+          <div class="score-rule">Cross-theme<span>+15đ</span></div>
+          <div class="score-rule">Tác giả đúng<span>+25đ</span></div>
+          <div class="score-rule">Từ khóa<span>+24đ</span></div>
+          <div class="score-rule">Ngôn ngữ<span>+10đ</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <!-- Stats row -->
+    <div class="stats-row" id="statsRow" style="display:none"></div>
+
+    <!-- Section header -->
+    <div class="section-header">
+      <h2 id="sectionTitle">Tất Cả Sách</h2>
+      <div class="header-right">
+        <span class="count-badge" id="countBadge">12 cuốn</span>
+      </div>
+    </div>
+
+    <!-- Loading state -->
+    <div id="loadingState" class="loading-state" style="display:none">
+      <div class="spinner"></div>
+      <p>Đang phân tích sở thích...</p>
+    </div>
+
+    <!-- Books grid -->
+    <div class="books-grid" id="booksGrid"></div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
